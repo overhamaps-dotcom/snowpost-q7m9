@@ -1,0 +1,97 @@
+南湾夜行 · 潮汐回路 0.6.0
+
+角色基础资产 · MakeHuman、MPFB，CC0。角色动作、渲染引擎的许可与环境材质来源见下。
+
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+MIT License
+
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+# 南湾夜行 · 雨后街道
+
+街道所用扫描纹理来自 [Poly Haven 的 CC0 素材](https://polyhaven.com/license)。[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。
+
+- [Asphalt 04](https://polyhaven.com/a/asphalt_04) · Sergej Majboroda 摄影，Jenelle van Heerden 处理。
+  [颜色](https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_04/asphalt_04_diff_1k.jpg) [法线](https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_04/asphalt_04_nor_gl_1k.jpg)。
+- [Concrete Pavement 03](https://polyhaven.com/a/concrete_pavement_03) · Charlotte Baglioni。
+  [颜色](https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_pavement_03/concrete_pavement_03_diff_1k.jpg) [法线](https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_pavement_03/concrete_pavement_03_nor_gl_1k.jpg)。
+
+上述文件取 1K JPEG，保留分辨率，调整了压缩率。runoff.png 为本作生成的周期积水和裂缝遮罩。
+
+## 莲花山
+
+以下均为 [Poly Haven CC0](https://polyhaven.com/license) 纹理，取 1K JPEG 颜色与 OpenGL 法线原档，打包于本地，运行无需网络。
+
+- [Lichen Rock](https://polyhaven.com/a/lichen_rock) · Rico Cilliers。山石与挡墙。
+- [Forest Ground 01](https://polyhaven.com/a/forrest_ground_01) · Rob Tuytel。林下枯叶与潮湿泥土。
+- [Pine Bark](https://polyhaven.com/a/pine_bark) · Dimitrios Savva。近景松树树干。
+
+
+南湾夜行 · 商铺材质来源
+
+以下两张原始表面扫描贴图来自 Poly Haven，CC0 1.0。未使用其他作品的几何、原图或私有素材。
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+grey_plaster_02
+https://polyhaven.com/a/grey_plaster_02
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grey_plaster_02/grey_plaster_02_diff_1k.jpg
+MD5 fe17ee482114c15690c2bc853c572bbc
+
+worn_concrete_floor
+https://polyhaven.com/a/worn_concrete_floor
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/worn_concrete_floor/worn_concrete_floor_diff_1k.jpg
+MD5 6b241d60554ece1c6977c4730d156164
+
+
+南湾夜行 · 天空与录音
+
+assets/harbor-evening.hdr
+Poly Haven, Industrial Sunset 02 (Pure Sky), CC0 1.0
+https://polyhaven.com/a/industrial_sunset_02_puresky
+https://polyhaven.com/license
+
+assets/air.m4a 和 assets/voices/*.m4a
+使用 Sound 为本作生成的器乐曲与普通话台词。陆乔、阿洛使用为本作创建的虚构音色。
+车辆、撞击、交手及街道环境声使用本作的实时声音合成。

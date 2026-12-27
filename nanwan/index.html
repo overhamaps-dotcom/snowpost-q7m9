@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0d1a20"><meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' rx='13' fill='%2314202a'/%3E%3Cpath d='M10 48L19 14H28L34 35L40 14H50L42 48H32L25 26L19 48Z' fill='%23ffb45a'/%3E%3C/svg%3E">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><link rel="license" href="./credits.txt"><meta name="description" content="护住车房，骑云鳐穿过北港。南湾夜行 · 同一夜，手机横屏或电脑都可以玩。"><title>南湾夜行 · 潮汐回路 0.6.0 · 同一夜</title><style>*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+:root{--ink:#0a141d;--amber:#ffc560;--gold:#ffd99b;--icy:#9be2dd;--edge:clamp(15px,3.4vw,56px);--l:max(var(--edge),env(safe-area-inset-left));--r:max(var(--edge),env(safe-area-inset-right));--b:max(3.4vh,env(safe-area-inset-bottom));font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:#fff7eb;background:#0b1622}
+html,body{margin:0;overscroll-behavior:none;width:100%;height:100%;overflow:hidden}
+body,#scene,#film,#home,#dialogue,#hud,.panel,#turn,#shut,#danger{position:absolute;inset:0}
+#scene{width:100%;height:100%;background:#0f1b22;filter:saturate(.98) contrast(1.05)}
+#film{pointer-events:none;background:radial-gradient(ellipse at 50% 44%,transparent 51%,rgba(14,12,28,.19) 95%,#09142066 111%);box-shadow:inset 0 -14vh 17vh -10vh #08132291}
+button{background:#0a152497;color:inherit;font:inherit;letter-spacing:.03em;border:1px solid #e6eeee36;border-radius:5px;padding:.7em 1em;cursor:pointer;min-height:36px;transition:background .13s,color .13s,transform .16s}
+button:active,button.press{transform:scale(.965);background:#ffc560cc!important;color:#141e2a!important}
+button:focus-visible{outline:2px solid #ffd491;outline-offset:2px}
+@media(hover:hover){button:hover{background:#fff2d420;border-color:#f5dfbb91}}
+[hidden]{display:none!important}
+b{font-weight:580}em,small{font-style:normal;text-transform:uppercase;letter-spacing:.13em;font-size:11px;line-height:1.4}
+#home{background:linear-gradient(88deg,#081422ec 0%,#091520c9 21%,#0c1a2654 42%,transparent 61%),linear-gradient(0deg,#0d1228a1,transparent 24%);transition:opacity .4s}
+[data-mode=load] #home{background:linear-gradient(123deg,#0d202b,#141e29 57%,#483126)}
+.copy{position:absolute;left:max(6.4vw,var(--l));top:49%;transform:translateY(-50%);width:min(58vw,800px)}
+.edition,#home h2,.bottomTag{font-weight:580;letter-spacing:.24em;font-size:clamp(10px,1vw,14px);display:flex;align-items:center;gap:12px}
+.edition{color:var(--gold)}
+.edition i{display:inline-block;width:2.7em;height:8px;background:repeating-linear-gradient(115deg,var(--amber) 0 3px,transparent 4px 6px);transform:skew(-15deg)}
+#home h1{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:clamp(45px,min(8.4vw,16vh),154px);transform:skew(-9deg);letter-spacing:-.065em;line-height:1.2;margin:.1em 0 .04em -.05em;font-weight:900;color:#fff2d8;text-shadow:2px 4px #d45d3540}
+#home h2{letter-spacing:.23em;color:#fff2dd;margin:0;gap:.64em;font-size:clamp(10px,1.1vw,17px);font-family:Arial}
+#home h2 span{color:var(--amber)}
+#home p{margin:5.8vh 0 3vh;color:#f4ede2;line-height:1.6;max-width:22em;font-size:clamp(13px,1.2vw,18px);text-shadow:1px 1px 4px #0b0c16}
+#entry{display:flex;gap:10px}
+button.primary{color:#202121;background:var(--amber);border-color:#ffd393;padding:.82em 2em;font-weight:750;min-width:156px}
+button.primary:hover{background:#ffdd93}
+.bottomTag{position:absolute;bottom:5vh;left:max(6.4vw,var(--l));color:#eceae6d4;letter-spacing:.1em}
+.bottomTag em{font-family:Arial;color:var(--amber);padding-left:10px;border-left:1px solid #ffffff50}
+#load{max-width:min(36vw,360px)}.track{background:#cbd7ff25;height:4px;border-radius:2px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--amber);transition:width .15s}
+#bar{width:4%}#loading{display:block;margin-top:10px;color:#bfc9ce}
+#tools{z-index:14;position:absolute;top:max(3.6vh,env(safe-area-inset-top));right:var(--r);display:flex;gap:7px}
+#tools button,#extra{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;font-family:Arial;font-weight:600;text-shadow:0 1px 3px #000;background:#0b172487}
+#pauseBtn{font-size:14px}#wide{font-size:22px}
+body:not([data-mode=play]) #pauseBtn,[data-mode=load] #tools,body:is([data-mode=pause],[data-mode=map],[data-mode=talk]) #tools{display:none}
+#hud{pointer-events:none;text-shadow:0 1px 4px #020c16,0 0 9px #00162795}
+#hud button,#touch{pointer-events:auto}
+#goal{position:absolute;top:4.3vh;left:var(--l);padding:7px 36px 8px 14px;border-left:3px solid var(--amber);background:linear-gradient(90deg,#101d2cd9,#101b299a 67%,transparent);font-size:clamp(14px,1.5vw,22px);max-width:41vw}
+#goal small{color:var(--amber);font-size:.63em;letter-spacing:.12em}#goal b{display:block;line-height:1.5;margin-top:2px}
+#guide{color:#f3f3ea;font-size:.72em;letter-spacing:.02em;line-height:1.6}
+#vitals{position:absolute;right:calc(var(--r) + 154px);top:3.9vh;padding:4px 10px;text-align:right;line-height:1.15}
+#money,#role{display:block}#money{font:700 20px/1.2 Arial;color:var(--gold);font-variant-numeric:tabular-nums}#role{font-size:11px;color:#f2f1e4;letter-spacing:.11em}
+#miniBox{position:absolute;padding:0;left:var(--l);bottom:var(--b);border:1px solid #edf1eda1;overflow:hidden;width:clamp(148px,15.4vw,222px);height:clamp(100px,16.9vh,152px);box-shadow:0 4px 16px #0005;border-radius:10px;background:#0a1c25df}
+#mini{display:block;width:100%;height:100%}#road{position:absolute;bottom:0;left:0;right:0;padding:3px 9px;background:linear-gradient(0deg,#081827ee,transparent);text-align:left;font-size:11px}
+#meters{position:absolute;right:var(--r);bottom:var(--b);font-family:Arial,sans-serif;display:flex;gap:3px;flex-direction:column-reverse;padding:0 6px 6px;min-width:140px}
+#dial{display:flex;align-items:baseline;gap:7px}
+#dial b{font-size:clamp(36px,5vw,74px);font-weight:800;letter-spacing:-.048em;font-variant-numeric:tabular-nums;font-style:italic}
+#gear{border:1px solid #ffe0a6a1;font-size:16px;color:var(--amber);border-radius:4px;padding:2px 6px;align-self:center;font-weight:700}
+#rpm{height:5px;display:block;transform:skew(-19deg);background:linear-gradient(90deg,#ffbf52 var(--v),#eeeee755 var(--v));mask:repeating-linear-gradient(90deg,#000 0 6%,transparent 6.2% 7.2%)}
+#pchelp{position:absolute;bottom:var(--b);left:50%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#081421a0 12% 88%,transparent);color:#f9eddc;font-size:clamp(12px,1.05vw,15px);white-space:nowrap;line-height:1.65;padding:5px 24px}
+#action,#subtitle,#race,#toast,#streak,#callout{position:absolute;left:50%;transform:translateX(-50%);text-align:center}
+#action{bottom:14%;padding:10px 20px;background:#0a1b2ae0;color:var(--gold);border-color:#f9d9a191;white-space:nowrap;font-weight:650}
+#action:active{transform:translateX(-50%) scale(.96)}#action:empty,#subtitle:empty,#toast:empty,#race:empty{display:none}
+#subtitle{bottom:23.2%;max-width:60vw;width:max-content;padding:.55em 1.15em;background:linear-gradient(90deg,transparent,#081019bd 8% 92%,transparent);font-size:clamp(14px,1.44vw,21px);line-height:1.6}
+#subtitle span{color:var(--amber);font-weight:680;margin-right:.8em}
+#race{top:5%;white-space:pre;background:#061221ab;padding:7px 14px;border-radius:5px;color:var(--gold);font-size:clamp(13px,1.36vw,18px);font-variant-numeric:tabular-nums;line-height:1.5}
+#toast{top:17%;padding:6px 18px;background:#051723c7;border-radius:4px;color:var(--icy);font-size:clamp(13px,1.31vw,19px);white-space:nowrap}
+#waypoint{position:absolute;transform:translate(-50%,-50%);min-height:0;font-size:12px;color:#fff2c2;border:0;padding:0;background:none;pointer-events:none!important;text-shadow:0 1px 4px #1a0d09}
+#waypoint span{display:block;font-size:29px;color:var(--amber);font-weight:800;line-height:1.2}
+#waypoint b{background:#101825a8;padding:3px 6px;white-space:nowrap;border-radius:3px}
+#dialogue,.panel{background:linear-gradient(90deg,transparent 21%,#10192039 39%,#0a131edf 65%,#07121ef7);z-index:17}
+.side{position:absolute;right:max(5vw,var(--r));top:50%;transform:translateY(-50%);max-height:94%;overflow:auto;width:min(40vw,590px);padding:10px 0;scrollbar-width:none;touch-action:pan-y}
+.side *,aside *, .sheet *{touch-action:pan-y}
+.side small,.panel small{color:var(--amber);font-weight:650}
+h3{font-size:clamp(23px,3.2vw,44px);letter-spacing:.04em;margin:.3em 0 .4em;line-height:1.2}
+.side p,.sheet p,aside p{white-space:pre-line;font-size:clamp(15px,1.42vw,21px);line-height:1.65;letter-spacing:.02em;color:#f4eee5;margin:.3em 0 1.4em}
+#choices,#menu,#locations{display:flex;flex-direction:column;gap:7px}
+#choices button,#menu button,#locations button,aside button{font-size:clamp(14px,1.24vw,18px);text-align:left;padding:.75em .95em}
+#choices button{border-left:2px solid #edb461;background:linear-gradient(90deg,#704f354d,#31404f3d)}
+#choices button:hover{background:#89673891}#choices span{color:var(--gold);margin-right:10px}
+#choices small,#locations small{display:block;font-size:.76em;letter-spacing:.04em;color:#d8e3e4a8;margin:.37em 0 0 1.88em}
+#leave,button.close,#navMain{border:0;background:transparent;padding:.64em .2em;color:#f5d29a}
+.panel{background:#060f1bca;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(11px);gap:4vw}
+.city{width:min(53vw,86vh);height:min(86vh,60vw);background:#0b1a24;border:1px solid #7f9aa877;border-radius:10px;overflow:hidden}#full{width:100%;height:100%}
+aside{width:min(36vw,485px);max-height:95%;overflow:auto;touch-action:pan-y}
+#locations{display:grid;grid-template-columns:1fr 1fr}
+#locations small{margin:4px 0 0}
+aside p{font-size:14px;color:#c5d6dd}
+aside button.close{float:right}
+.sheet{max-height:91%;overflow:auto;touch-action:pan-y;width:min(80vw,590px);padding:2vh 2vw}
+#caption{font-size:clamp(13px,1.25vw,17px);color:#cfdbdf}
+#shut{pointer-events:none;background:#090f1b;opacity:0;transition:opacity .16s;z-index:22}
+#turn,#touch{display:none}
+#combat{display:none}
+.fight #combat{display:block}.fight #miniBox,.fight #meters,.fight #vitals,.fight #waypoint,.fight #subtitle{display:none}
+#danger{box-shadow:inset 0 0 136px #cd1403;opacity:0}
+#cross{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:7px;height:7px;border-radius:50%;background:#fff;border:1px solid #404656;box-shadow:0 1px 4px #0009}
+#cross i{position:absolute;border:2px solid #fff;inset:-6px;transform:rotate(45deg);opacity:0}
+#vital{position:absolute;left:var(--l);bottom:6%;width:18vw}#vital .track,.health .track{margin:.5em 0;height:6px}#health{background:var(--icy)}
+#arsenal{font-size:14px;color:#e0e9e7}
+.health{position:absolute;top:14%;left:50%;transform:translateX(-50%);width:130px;text-align:center;font-size:13px}
+#targetHp{background:#f49057}
+#streak{top:29%;right:var(--r);left:auto;color:var(--amber);font-weight:800;font-size:28px;font-style:italic}
+#callout{bottom:21%;font-weight:bold;color:#ffe1a4}
+.touch #pchelp{display:none}.touch #touch{display:contents}
+.touch #steerZone{position:absolute;bottom:var(--b);left:var(--l);width:clamp(100px,28vh,162px);aspect-ratio:1;border-radius:50%;border:1px solid #ffffff4f;background:#0b1a253f;box-shadow:inset 0 1px 28px #0004}
+#stick{position:absolute;top:50%;left:50%;width:43%;height:43%;background:#d7e4e657;border:1px solid #fff9;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.touch #miniBox{width:clamp(100px,15vw,171px);height:clamp(66px,19vh,110px);bottom:auto;top:4vh;left:var(--l)}
+.touch #goal{left:calc(var(--l) + clamp(100px,15vw,171px) + 12px);top:4vh;max-width:40vw}
+.touch.fight #goal{left:var(--l)}
+.touch #meters{right:var(--r);bottom:calc(var(--b) + clamp(88px,23vh,140px));min-width:102px}
+.touch #dial b{font-size:32px}.touch #gear{font-size:12px}
+.touch #subtitle{max-width:48vw;bottom:6%}
+.touch #neg,.touch #pos,.touch #aux,.touch #extra{position:absolute;right:var(--r);bottom:var(--b);height:clamp(61px,19vh,99px);aspect-ratio:1;border-radius:50%;font-size:clamp(13px,1.45vw,18px);padding:0;font-weight:650;background:#07131d91}
+.touch #neg{right:calc(var(--r) + clamp(71px,22vh,110px))}
+.touch #pos{background:#ffc5715c;border-color:#ffdc98cc}
+.touch #aux,.touch #extra{width:clamp(45px,12vh,66px);height:auto;font-size:12px;bottom:calc(var(--b) + clamp(67px,21vh,110px));right:calc(var(--r) + clamp(80px,23vh,132px))}
+.touch #extra{right:var(--r);bottom:calc(var(--b) + clamp(135px,39vh,212px))}
+.touch #action{bottom:30%;font-size:14px}
+.touch #race{top:26%}.touch #toast{top:33%}.touch #vital{left:calc(var(--l) + clamp(110px,30vh,177px));font-size:13px;bottom:6%}
+.touch .health{top:12%}
+@media(max-height:530px){
+:root{--edge:2.8vw}
+#home h1{font-size:min(8.6vw,16vh)}#home p{margin:4vh 0 3vh;width:38vw}#home h2{font-size:10px}button.primary{font-size:14px;padding:.7em 1.45em}
+#tools button{width:33px;height:33px}#tools{gap:5px}
+#vitals{right:calc(var(--r) + 111px);top:3vh}#money{font-size:16px}#role{font-size:10px}
+#toast{font-size:12px}#goal{font-size:14px;padding:4px 13px 5px 9px}#guide{font-size:11px}
+#waypoint span{font-size:22px}#waypoint b,#road{font-size:10px}
+#dialogue{background:linear-gradient(90deg,transparent,#0b152133 32%,#09121dea 61%,#0a141ffa)}
+.side{width:46vw;padding:4px 0}h3{margin:.15em 0 .3em;font-size:23px}
+.side p,aside p,.sheet p{font-size:14px;line-height:1.47;margin:.5em 0 .75em}
+#choices,#locations,#menu{gap:5px}#choices button,#locations button,#menu button,aside button,#leave{font-size:13px;min-height:30px;padding:.48em .65em}
+#choices small{font-size:11px;margin-top:.18em}#dialogue small,.panel small{font-size:10px}
+#pchelp{font-size:11px}#race{padding:4px 8px;font-size:12px}.touch #subtitle{font-size:13px}
+aside{width:40vw}.city{width:48vw}#locations button{font-size:12px}#streak{font-size:18px}
+}
+@media(orientation:portrait) and (max-width:800px){
+#turn{display:flex;z-index:32;background:#0c1822ec;text-align:center;gap:18px;flex-direction:column;align-items:center;justify-content:center;font-size:19px}#turn div{font-size:60px;color:var(--amber)}
+}
+#proof{position:fixed;inset:0;z-index:21} [data-mode=proof] #tools{display:none}
+.touch #meter{pointer-events:none}
+.touch #meters{width:clamp(70px,19vh,100px);min-width:0;padding:0;bottom:calc(var(--b) + clamp(70px,21.7vh,115px));align-items:flex-end}
+.touch #dial{gap:4px}.touch #dial b{font-size:clamp(22px,7vh,34px)}.touch #dial small{font-size:8px}.touch #gear{display:none}.touch #rpm{width:98%;margin:1px 0}
+.touch #race{top:4vh;left:55%}.touch #toast{top:24%}
+.touch #action{bottom:43%;left:auto;right:calc(var(--r) + clamp(52px,14vh,84px));padding:.72em 1.03em;transform:none}
+.touch #action:active{transform:scale(.97)}
+.touch #stage{font-size:13px}
+.touch #goal{max-width:28vw}
+.touch #vitals{padding:4px}
+.touch #extra{bottom:calc(var(--b) + clamp(135px,38vh,204px))}
+body[data-mode=talk] #dialogue{background:linear-gradient(90deg,transparent 21%,#08122011 36%,#0a131ed9 60%,#07121ef2 98%)}
+#choices small,#locations small{color:#d8e3e4ce}
+@media(max-height:480px){.touch #race{top:4vh;left:56.5%;font-size:12px}.touch #action{font-size:14px}.touch #goal{max-width:27vw}}
+@media(max-width:725px){.touch #race{top:25%}.touch #subtitle{max-width:45vw}.touch #goal{max-width:34vw}}
+body.fight #action{display:block}
+@media (min-width:960px){#subtitle{bottom:19vh}body:not(.touch) #action{bottom:10.3vh}}
+
+#book {background:radial-gradient(ellipse at 32% 46%,#433322ed,#04101cec 80%);gap:2.7vw}
+#book aside{width:31vw;padding:0 max(1.2vw,env(safe-area-inset-right)) 0 0}
+#paper canvas{display:block;max-width:58vw;max-height:90vh;box-shadow:0 12px 42px #0007}
+#bookBtns{display:grid;grid-template-columns:1fr 1fr;gap:.48em}
+#bookBtns button{text-align:center;padding:.67em .45em;background:#071b2a9c}
+#bookBtns button:first-child{border-color:#c5a863;color:var(--gold)}
+body:is([data-mode=meet],[data-mode=book]) #tools{display:none}
+body[data-mode=meet] #dialogue{background:linear-gradient(90deg,transparent 20%,#0713201a 36%,#0a131edb 60%,#07121ef2 98%)}
+#westStart{border-color:#ffd79177;color:#ffe1a6;background:#121d29a3}
+.roam #combat{display:block}
+.roam #vital{left:calc(var(--l) + clamp(140px,18vw,252px));bottom:10%;width:clamp(94px,12vw,180px);font-size:13px}
+.roam.touch #vital{left:calc(var(--l) + clamp(102px,29vh,166px));bottom:4%;font-size:12px;width:clamp(64px,9vw,116px)}
+.roam #arsenal{font-size:12px}
+.roam #cross{width:5px;height:5px}
+.roam #callout{bottom:32%}
+.roam #streak{top:21%}
+.roam .health{top:8.5%}
+@media(max-height:500px){
+ #book h3{font-size:20px}
+ #book aside p{font-size:13px;margin-bottom:9px}
+ #bookBtns{grid-template-columns:1fr;gap:4px}
+ #bookBtns button{font-size:13px;padding:.41em;min-height:34px}
+ #entry{gap:6px;width:max-content}
+ #entry button{font-size:14px;min-width:auto;padding:.75em 1.25em}
+ .touch.roam #streak{top:18%;font-size:23px}
+ .touch.roam .health{width:95px;top:4.5%}
+ .touch.roam #callout{font-size:13px;bottom:24%}
+}
+
+
+/* 潮汐回路 */
+:root{--ink:#071321;--amber:#6ef4f1;--gold:#bffdf8;--icy:#a8fff4;--coral:#ff775d}
+#scene{filter:none}
+#film{background:linear-gradient(0deg,#070c2220,transparent 13%);box-shadow:none}
+#home{background:linear-gradient(87deg,#030814ed 0%,#070e1dcc 16%,#08132271 36%,transparent 61%),linear-gradient(0deg,#070e21a8,transparent 27%)}
+[data-mode=load] #home{background:radial-gradient(75% 105% at 92% 13%,#4c244d 0,#22223f 35%,#0b1830 70%,#07121d)}
+.copy{width:min(65vw,900px)}
+.edition{color:#a6fbf8;letter-spacing:.29em}
+.edition i{width:3.1em;height:.73em;background:repeating-linear-gradient(112deg,#5ce9ec 0 4px,transparent 4px 7px)}
+#home h1{
+ font-family:"PingFang SC","Heiti SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+ margin:.14em 0 .05em -.05em;line-height:1.13;font-weight:900;
+ color:#f6fbff;letter-spacing:-.069em;transform:skew(-12deg) scaleX(1.06);transform-origin:left;
+ -webkit-text-stroke:.027em #ebfbff;text-shadow:.033em .038em #ec524c,.06em .051em #35102e,0 0 32px #66d1ff24}
+#home h2{margin:.8em 0 0 .14em;font-size:clamp(10px,1vw,16px);letter-spacing:.348em;color:#f3f5ff}
+#home h2 span{color:#a0fff8}
+#home p{color:#eaeaf5;max-width:21em;margin:4.55vh 0 2.7vh}
+#entry{gap:8px;align-items:center;flex-wrap:wrap}
+#entry button{border-radius:3px;min-height:43px;font-weight:620;letter-spacing:.053em}
+button.primary{background:#7df6f0;border-color:#96f9ff;color:#041521}
+button.primary:hover{background:#befefb}
+button:active,button.press{background:#83f5e2cf!important}
+button:focus-visible{outline-color:#8df6ff}
+#westStart,#airStart,#portStart{background:#08172888;border-color:#f3edff6b;color:#eaf5ff;backdrop-filter:blur(7px)}
+#portStart{border-color:#efbd868c;color:#ffd8a4}
+#airStart{border-color:#70fff08c;color:#9efbf5}
+#resetBtn{background:none;border-color:transparent;color:#ecdcdc;font-size:.85em}
+#cameraBtn svg{width:64%;display:block;margin:auto}
+body:not([data-mode=play]) #cameraBtn,.cockpit #meters{display:none}
+#vitals{right:calc(var(--r) + 199px)}
+#goal{border-left-width:2px;line-height:1.2}
+#subtitle{bottom:10.65vh;max-width:53vw;background:linear-gradient(90deg,transparent,#041020bd 4% 96%,transparent);font-size:clamp(13px,1.34vw,20px)}
+body:not(.touch) #action:not([hidden]) ~ #pchelp{opacity:.42}
+body:not(.touch) #hud:has(#action:not([hidden])) #subtitle{bottom:22vh}
+#miniBox{border-color:#a6e6ff7a}
+#action,#locations .flightButton{border-color:#84e5f296;color:#c3fffc;background:#082434e8}
+.touch #pos{background:#13898c6c;border-color:#b7ffffa1}
+.touch #vitals{right:calc(var(--r) + 190px)}
+.riding.touch #vitals{display:none}
+.riding.touch #aux{border:1px solid #8bedf2a8;color:#dcffff;background:#0a4853a6}
+.riding #race{letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.touch #subtitle{bottom:3.9%;max-width:min(51vw,620px);line-height:1.41}
+#touch button,#steerZone{touch-action:none}
+@media(max-height:530px){
+ #home h1{font-size:min(8.9vw,15.5vh)}
+ #home p{width:39vw;margin:4.7vh 0 3.7vh}
+ #entry{width:auto}
+ #entry button{min-width:auto;font-size:13px;padding:.66em 1.06em;min-height:39px}
+ #tools{gap:4px}
+ .touch #vitals{right:calc(var(--r) + 154px)}
+ .touch #goal{padding-right:11px}
+ .touch #subtitle{font-size:13px}
+ .touch #toast{top:25%;max-width:49vw}
+}
+@media(max-width:860px){
+ .touch #vitals{display:none}
+ .riding.touch #race{top:26.2%;left:49%}
+ .riding.touch #toast{top:33%}
+ .touch #subtitle{max-width:49vw}
+ #entry button{min-height:36px}
+ #resetBtn{position:absolute;left:0;top:calc(100% + .3em)}
+}
+@media(max-height:345px){
+ #home p{margin:3vh 0 2vh}
+ .bottomTag{display:none}
+ .touch #subtitle{font-size:12px}
+}
+
+
+#locations h4{grid-column:1/-1;margin:11px 0 3px;color:#b8cfdf;font-size:12px;font-weight:500;letter-spacing:.16em}
+#locations .target{background:#b0603244;border-color:#eab573ba}#mapJob{white-space:pre-line;line-height:1.48}
+#bench{position:absolute;z-index:10;bottom:5.2%;left:50%;transform:translateX(-50%);max-width:95vw;display:flex;align-items:center;gap:1vw;white-space:nowrap;padding:.85em 1em;background:linear-gradient(105deg,#05151eef,#15152be3);border-bottom:2px solid #6eeedf;border-top:1px solid #5a838d87;font-size:clamp(12px,1.16vw,18px)}
+.benchTitle{display:grid;line-height:1.56;font-size:.83em;letter-spacing:.13em;color:#a8c7d0}.benchTitle span{font-size:1.5em;font-weight:800;font-style:italic;color:#86eee2}
+#painting,#testing,#chips{display:flex;align-items:center;gap:.72em}
+#painting small{color:#adc9de}#chips{gap:.38em}
+#chips button{background:var(--clr);width:2em;height:2em;min-width:0;min-height:0;padding:0;border:1px solid #ffffff52;border-radius:3px;font-size:inherit}
+#chips button[aria-pressed=true]{outline:2px solid white;outline-offset:2px}
+#testing .track{min-width:14em;margin-bottom:.45em}
+#rolling{background:#6dfafc}
+#revLabel{font-size:1.74em;font-style:italic;font-family:Arial;min-width:5.45em}
+#revHelp{font-weight:500}#revButton{touch-action:none}
+#bench[data-use="test"] #painting,#bench[data-use="paint"] #testing{display:none}
+#benchSet{background:#82f6ec;color:#13252e;font-weight:700}
+body.working #hud>:not(#subtitle,#toast),body.working #pauseBtn{display:none}
+body.working #hud #subtitle{bottom:24vh}
+@media(max-width:1020px){#painting small,.benchTitle{display:none}#bench button:not(#chips button){font-size:12px;padding:.5em .7em}}
+
+/* Wind Sail: the transport is real 3D; this strip carries controls and sound captions. */
+body.spooling #hud>:not(#subtitle),body.spooling #pauseBtn,body.spooling #touch{display:none}
+body.spooling #hud #subtitle{bottom:6.4vh;left:30%;max-width:55vw}
+#transport{position:absolute;right:var(--r);top:50%;transform:translateY(-50%);width:clamp(290px,31vw,458px);max-width:42%;padding:1.5em;background:linear-gradient(132deg,#112127ee,#0d151bf2 68%,#17262bf2);box-shadow:0 6px 32px #050d17aa,0 0 0 1px #ffefcf25 inset;border-radius:5px;color:#f1ecdc;font-size:clamp(13px,min(1.13vw,2.13vh),19px);backdrop-filter:blur(8px);z-index:9}
+#transport h3{font-size:1.27em;margin:.74em 0 1.06em;line-height:1.35;letter-spacing:.035em}
+#reelTop,#reelInfo,.deckRow{display:flex;gap:.5em;align-items:center;justify-content:space-between}
+#reelTop span{color:#ffc679;letter-spacing:.16em;font-weight:630;font-size:.87em}
+#reelTop button{font-size:.85em;min-height:0;background:none;border:0;color:#acbfbc;padding:.26em}
+#reelInfo{margin-bottom:.72em;letter-spacing:.1em}
+#cutClock{font:600 2.2em/1 ui-monospace,monospace;color:#b5ffe7;letter-spacing:.01em}
+#cutMark{font-size:.86em;color:#ccccc1}
+#analogue{width:100%;height:4em;padding:.33em;background:#0109107d;border:1px solid #b2cecc28}
+#notches{display:flex;gap:4px;margin:.1em 0}
+#notches i{height:3px;background:#304247;flex:1}
+#notches i.hot{background:#ffb466}
+#cutCaption{padding:.83em 0;min-height:4em;line-height:1.4;color:#efcc97}
+.deckRow button,#splice{font-size:.95em;min-height:0;padding:.67em .2em;flex:1;margin-top:.45em;border-color:#a8d7d135}
+.deckRow button:hover{background:#658d8d63}
+#splice{display:block;width:100%;background:#ffbd77;font-weight:700;color:#1f1612;margin-top:.76em}
+#splice:disabled{opacity:.34;cursor:default}
+@media(max-height:530px){#transport{font-size:clamp(11px,2.7vh,13px);padding:.91em}#transport h3{margin:.48em 0 .68em}#analogue{height:2.74em}#cutCaption{padding:.3em 0;min-height:2.7em}.deckRow button,#splice{padding:.48em .15em}#transport button{min-width:0}}
+
+#map .chartHead{position:sticky;top:0;z-index:2;isolation:isolate}
+#map .chartHead:before{content:"";position:absolute;z-index:-1;inset:0 0 -.42em;background:linear-gradient(#0c1521 5%,#0c1521ee 85%,transparent);mask-image:linear-gradient(#fff 84%,transparent)}
+#map .chartHead h3{margin:.31em 0;line-height:1.26;font-size:clamp(24px,2.4vw,36px)}
+#map .chartHead .close{font-size:clamp(12px,1vw,15px);padding:.66em .79em;min-height:0}
+#map aside{scrollbar-width:thin;scrollbar-color:#95babb66 transparent}
+#map #navMain{margin:.15em 0 .85em;width:100%;color:#f8d8ab;background:#c388490f;border-color:#e4bc8666}
+.touch .keyOnly{display:none}
+
+
+/* Lotus Peak. Keep the camera unobstructed on the lift and at the table. */
+#ridgeStart{background:linear-gradient(105deg,#6d302bcb,#182435b3);border-color:#f5b490bd;color:#ffdfb1;backdrop-filter:blur(7px)}
+#ridgeStart:hover{background:#713826}
+#upperNote,#scopeIris{display:none;pointer-events:none}
+.highView #meters,.highView #vitals,.highView #goal,.highView #miniBox,.highView #combat,.highView #danger,.highView #touch,.highView #waypoint{display:none!important}
+.highView #upperNote{display:block;position:absolute;left:max(3.5vw,var(--l));top:5.3vh;border-left:2px solid #eaae72;color:#fff5df;background:linear-gradient(90deg,#0c1a2fbb,transparent);padding:6px 18px 7px 13px;font-size:clamp(12px,1.13vw,19px);letter-spacing:.093em;font-weight:500}
+.highView #action{left:auto;right:4vw;bottom:max(7.3vh,env(safe-area-inset-bottom));transform:none;font-size:14px;color:#f8ebc9;background:#08101bc2;border-color:#f8ebc976}
+.highView #action:active{transform:scale(.97)}
+.throughGlass #scopeIris{display:block;position:absolute;inset:0;background:radial-gradient(ellipse 51% 72% at center,transparent 39%,#00081740 62%,#030716bd 81%,#00030cfc 88%);box-shadow:inset 0 0 54px 4px #04071688}
+.throughGlass #scopeIris:after{content:'';position:absolute;top:50%;left:50%;width:28px;height:28px;border:1px solid #ffedbba3;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 5px #10122155}
+@media(max-width:1060px){#entry button{padding-left:1.01em;padding-right:1.01em;min-width:0}}
+@media(max-height:460px){.highView #action{font-size:12px;bottom:4vh}}
+
+
+/* One night. Optional spawn selection is kept out of the main start action. */
+#origins,#prologue button{font-weight:580;border:1px solid #bedbed65;border-radius:3px;color:#e7f2ff;background:#091827a8;backdrop-filter:blur(8px)}
+#origins[aria-expanded=true],#prologue button:hover{background:#153849c4;border-color:#7af5f5aa}
+#prologue{display:flex;align-items:center;gap:7px;margin-top:1.2em;flex-wrap:wrap}
+#prologue .originNote{width:100%;font-size:13px;letter-spacing:.08em;color:#b8d7e5}
+#prologue button{padding:.72em 1.15em;min-height:38px;font-size:14px}
+.riding.touch #extra{min-width:52px;min-height:52px;font-size:14px;letter-spacing:.04em;font-weight:650;background:linear-gradient(135deg,#155168dd,#0a2032df);color:#effffc;border:1.4px solid #a2eeeac9;box-shadow:inset 0 0 8px #64bbdf48,0 2px 12px #07132461}
+.riding.touch #action{font-size:13px;right:calc(var(--r) + clamp(59px,16vh,92px));bottom:calc(var(--b) + clamp(137px,39vh,215px));background:#0c2132b9}
+@media(max-height:530px){
+ #prologue{margin-top:8px;gap:5px}#prologue button{padding:.46em .73em;min-height:33px;font-size:12px}
+ #home:has(#prologue:not([hidden])) p{margin:2.5vh 0}
+ #prologue .originNote{font-size:12px}
+}
+@media(max-height:355px){
+ #home:has(#prologue:not([hidden])) p{display:none}
+ #home:has(#prologue:not([hidden])) #entry{margin-top:12px}
+ .riding.touch #extra{min-width:44px;min-height:44px}
+}
+
+#photoTools{position:absolute;left:max(var(--l),4vw);bottom:max(7.3vh,env(safe-area-inset-bottom));display:flex;gap:8px;pointer-events:auto;z-index:3}
+#photoTools button{font-size:14px;background:#08101bdd;color:#fae4ca;border-color:#f5cb9688}
+#photoTools #givePhoto{color:#13242a;background:#edc790}
+@media(max-height:460px){#photoTools{bottom:4vh}#photoTools button{font-size:12px;padding:.66em .94em;min-height:37px}}
+
+#scan005,#permit07{position:absolute;pointer-events:none;z-index:1}
+#scan005{transform:translate(-50%,-50%);color:#ffd476;filter:drop-shadow(0 1px 2px #121520af)}
+#scan005::before,#scan005::after{content:"";position:absolute;inset:0;border:2px solid currentColor;mask:linear-gradient(to right,#000 14%,transparent 14% 86%,#000 86%),linear-gradient(#000 26%,transparent 26% 74%,#000 74%);mask-composite:intersect;border-radius:4px}
+#scan005 i{display:block;position:absolute;bottom:-5px;background:currentColor;height:2px;transform-origin:left;width:100%}
+#permit07{left:var(--l);top:clamp(122px,31vh,225px);width:min(14vw,25vh,169px);height:auto;box-shadow:0 2px 15px #050b166b}
+@media(max-height:410px){#permit07{top:32vh;width:22vh}}
+
+
+#parkKey{position:absolute;right:4px;bottom:calc(100% + 7px);display:flex;gap:9px;align-items:center;font:600 14px/1.3 'PingFang SC',sans-serif;white-space:nowrap;padding:6px 11px 6px 7px;min-height:36px;background:#071928ba;border:1px solid #7bdfec87;border-radius:5px;color:#c4ffff}
+#parkKey kbd{font:600 13px/20px Arial,sans-serif;min-width:21px;box-shadow:0 1px 0 #75c6c6;border:1px solid #adfaff94;border-radius:4px;color:white}
+#parkKey:hover{background:#14414bdf;border-color:#8eeeed}
+#parkKey[hidden],.touch #parkKey{display:none}
+
+/* The print is a rear-camera image. It never intercepts a driving gesture. */
+#eastContact{position:absolute;left:var(--l);top:clamp(124px,29vh,258px);width:min(24vw,40vh,312px);border:.25em solid #efe9dc;box-shadow:0 4px 20px #030719a3;pointer-events:none;transform:rotate(-2deg);animation:eastPrint .34s ease-out}
+@keyframes eastPrint{from{opacity:0;transform:translate(-12px,9px) rotate(-6deg)}}
+.touch #eastContact{width:min(18vw,35vh);top:31vh}
+.eastViewer{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:3vh;background:#050b12ee}
+.eastViewer img{width:min(94vw,137vh);height:auto;box-shadow:0 8px 40px #000b;border:3px solid #f6f0e4}
+.eastViewer>div{display:flex;gap:12px;align-items:center}
+.eastViewer :is(a,button){text-decoration:none;display:block;min-width:104px;text-align:center;line-height:1.3;padding:11px 22px;font-size:15px;font-weight:650;border:1px solid #cfdfec88;color:#e7fffb;border-radius:6px}
+.eastViewer button{background:#88eee6;color:#091929}
+
+</style>
+</head>
+<body data-mode="load">
+<canvas id="scene" aria-label="南湾夜行三维游戏"></canvas>
+<div id="film"></div>
+<header id="tools">
+<button id="cameraBtn" aria-label="切换镜头" hidden><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9h5l2-3h8l2 3h5v13H3z"/><circle cx="14" cy="15" r="4.2"/></svg></button><button id="mute"  aria-label="声音">♫</button><button id="wide" aria-label="全屏">⛶</button><button id="pauseBtn" aria-label="暂停">Ⅱ</button>
+</header>
+<div id="home">
+ <div class="copy">
+ <div class="edition"><i></i> 潮 汐 回 路　 /　713</div>
+ <h1>南湾夜行</h1><h2>NANWAN <span>TIDAL CIRCUIT</span></h2>
+ <p id="pitch">赛会扣了六千押金，今晚车房就要交租。</p>
+ <div id="load"><div class="track"><i id="bar"></i></div><small id="loading">正在载入南湾　·　请横屏游玩</small></div>
+ <div id="entry" hidden><button id="start" class="primary">驶入南湾　 ↗</button><button id="origins" aria-expanded="false" aria-controls="prologue">换个出发点</button><button id="resetBtn">新档</button></div>
+ <div id="prologue" hidden><div class="originNote">选一处起步，整座城都可以去</div>
+ <button id="ridgeStart">花溪缆车站</button><button id="portStart">万汐跨海桥</button><button id="westStart">渡口夜市</button><button id="airStart">云鳐泊位</button></div>
+ <div id="bootFail" hidden></div>
+ </div>
+ <div class="bottomTag">南湾市　·　同一夜 <em>V 0.6.0</em></div>
+</div>
+<div id="hud" hidden>
+ <div id="scopeIris"></div><div id="upperNote"></div>
+ <div id="vitals"><span id="money"></span><span id="role"></span></div>
+ <div id="goal"><small id="area"></small><b id="objective"></b><div id="guide"></div></div>
+ <div id="race"></div>
+ <div id="scan005" hidden aria-hidden="true"><i></i></div>
+ <img id="eastContact" alt="刚刚拍下的东门过线相片" hidden>
+ <canvas id="permit07" width="512" height="328" hidden aria-label="万汐港七号库，027 提车联"></canvas>
+ <button id="waypoint"><span>◇</span><b></b></button>
+ <div id="toast"></div><div id="subtitle"><span></span><b></b></div>
+ <button id="miniBox" aria-label="市区地图"><canvas id="mini"></canvas><div id="road"></div></button>
+ <div id="meters"><button id="parkKey" hidden aria-keyshortcuts="F"><kbd>F</kbd><span id="parkText">下车</span></button><i id="rpm"></i><div id="dial"><span id="gear"></span><b id="speed">000</b><small>KM/H</small></div></div>
+ <div id="pchelp"></div>
+ <div id="photoTools" hidden><button id="givePhoto">给阿洛一张</button><button id="savePhoto">保存照片</button></div>
+ <button id="action" class="action"></button>
+ <div id="touch"><div id="steerZone"><div id="stick"></div></div>
+ <button id="aux" data-hold="slide">手刹</button>
+ <button id="neg" data-hold="down">刹车</button><button id="pos" data-hold="up">油门</button>
+ <button id="extra">下车</button>
+ </div>
+ <div id="danger"></div>
+ <div id="combat"><div id="cross"><i></i></div><div class="health"><div id="targetName"></div><div class="track"><i id="targetHp"></i></div></div>
+ <div id="vital"><b id="vitalText"></b><div class="track"><i id="health"></i></div><div id="arsenal"></div></div><div id="streak"></div><div id="callout"></div></div>
+</div>
+<section id="transport" hidden aria-label="风帆唱片，双盘录音机">
+ <div id="reelTop"><span>风帆　/　夜间实况</span><button data-cmd="pause"><span class="keyOnly">Esc　</span>离开</button></div>
+ <h3>找出 027 过东门的声音</h3>
+ <div id="reelInfo"><b id="cutClock"></b><span id="cutMark"></span></div>
+ <canvas id="analogue" width="732" height="110"></canvas>
+ <div id="notches"><i></i><i></i><i></i></div>
+ <div id="cutCaption"></div>
+ <div class="deckRow"><button data-cmd="prev"><span class="keyOnly">A　</span>前一处</button><button data-cmd="next"><span class="keyOnly">D　</span>后一处</button></div>
+ <div class="deckRow"><button data-cmd="again"><span class="keyOnly">1　</span>重听</button><button data-cmd="reload" id="compare027">R　对照 027</button></div>
+ <button id="splice" data-cmd="action">E　截取这段</button>
+</section>
+<section id="bench" hidden>
+ <div class="benchTitle">南湾车房 <span>713</span></div>
+ <div id="painting"><b id="finishTitle"></b><div id="chips"></div><small><span class="keyOnly">A / D　</span>切换车漆　·　拖动看车</small></div>
+ <div id="testing"><b id="revLabel"></b><div><div class="track"><i id="rolling"></i></div><strong id="revHelp"></strong></div><button data-hold="up" id="revButton">油门</button></div>
+ <button id="benchBack"><span class="keyOnly">Esc　</span>退出</button><button id="benchSet"><span class="keyOnly">E　</span>上漆</button>
+</section>
+<div id="dialogue" hidden>
+ <div class="side"><small id="who"></small><h3 id="speaker"></h3><p id="line"></p><div id="choices"></div><button id="leave">再想想　↗</button></div>
+</div>
+<div id="map" class="panel" hidden><section class="city"><canvas id="full"></canvas></section>
+ <aside><div class="chartHead"><button class="close">收起地图<span class="keyOnly">　M</span></button><small>NANWAN CITY　/　南湾市</small><h3>街区与委托</h3></div><p id="mapJob"></p><button id="navMain">回到当前线索</button><div id="locations"></div></aside>
+</div>
+<div id="pause" class="panel" hidden><section class="sheet">
+ <small id="kicker"></small><h3 id="heading"></h3><p id="caption"></p><div id="menu"></div>
+</section></div>
+<div id="book" class="panel" hidden><div id="paper"></div><aside><small>渡口夜市　 /　收据存根</small><h3>夹在账里的纸条</h3><p>二十四摊，每摊一百五。
+同一笔 ¥3,600，转手买了 005 的第一名。
+
+把账还给兰姨，还是拿去谈价？</p><div id="bookBtns"></div></aside></div>
+<div id="proof" hidden></div>
+<div id="shut"></div>
+<div id="turn"><div>↻</div><strong>横过手机，驶入南湾</strong><small>横屏双手操作　·　可全屏</small></div>
+<script type="module" src="./play/bay-060.js" onerror="document.getElementById('loading').textContent='网络中断，点这里重试';document.getElementById('load').onclick=()=>location.reload()"></script>
+
+</body></html>
