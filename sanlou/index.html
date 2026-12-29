@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#141816">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<title>我家住三楼</title>
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:none}html,body{position:fixed;inset:0;padding:0;margin:0;overflow:hidden;background:#10120e;color:#fff4d9;color-scheme:dark}body{font:400 clamp(14px,2.34vh,21px)/1.48 -apple-system,"PingFang SC",system-ui,"Microsoft YaHei",sans-serif;--ser:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC",serif;--b:clamp(16px,3.7vh,44px);--l:max(3.3vw,calc(env(safe-area-inset-left) + 13px));--r:max(3.3vw,calc(env(safe-area-inset-right) + 14px));--t:max(2.95vh,calc(env(safe-area-inset-top) + 9px));--f:max(4.2vh,calc(env(safe-area-inset-bottom) + 10px));--glass:rgba(13,17,14,.69);--white:#fcf3df;--gold:#ffd69b;--muted:#dacfb6;--thin:#ffe8b652}
+[hidden]{display:none!important}button{display:inline-flex;align-items:center;justify-content:center;gap:.46em;background:none;border:0;color:inherit;margin:0;font:inherit;white-space:nowrap;padding:.61em .91em;cursor:pointer;border-radius:2px;transition:background .2s,color .2s,border .2s,opacity .16s}button:focus-visible{outline:2px solid #ffde9d;outline-offset:4px}button:disabled{cursor:default;opacity:.55}button>*{pointer-events:none}button:active{filter:brightness(1.24)}p,h1,h2,small{margin:0;padding:0}svg{height:1.27em;width:1.27em;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.68;pointer-events:none}
+#stage,#rim,#world,#turn,#loading,#black,#cover,.shade,#play,#look,#keyhole,.modal{position:absolute;inset:0;width:100%;height:100%}#world{display:block;outline:0}#rim,#keyhole,#black{pointer-events:none}#rim{background:linear-gradient(#0d111423,transparent 16%,transparent 72%,#070e0d63)}#keyhole{background:radial-gradient(circle closest-side at center,#0000 56%,#1b130e28 80%,#070505b8 94%,#1c1711 96%,#4d3926 98%,#090805 99.5%)}
+#cover{isolation:isolate}#cover .shade{background:linear-gradient(88deg,#020707d6,#100d0a8a 19%,#180f060f 46%,transparent 63%),linear-gradient(0deg,#0907036e,transparent 25%);z-index:-1}
+#opening{position:absolute;left:max(7.84vw,var(--l));top:46.4%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(11px,3.16vh,39px);color:#fff2ce}
+.lockup{position:relative;width:min(21.1vw,32vh);min-width:94px;filter:drop-shadow(0 4px 11px #14090797)}
+#ink{width:100%;font-size:0}#ink svg{width:100%;height:auto;fill:currentColor;stroke:none;overflow:visible}
+.seal{position:absolute;bottom:72.334%;left:22%;font:650 clamp(7.7px,1.83vh,22px)/1.08 var(--ser);padding:.28em .19em .27em .24em;border:1px solid #ffd3a2be;outline:1px solid #963728;outline-offset:1px;letter-spacing:.03em;background:#8e301ff2;color:#f8dcb1;transform:rotate(-4deg)}
+#start{position:relative;width:94%;padding:.538em 0;margin-top:.27em;gap:.94em;font:650 clamp(17px,3.45vh,34px)/1.38 var(--ser);letter-spacing:.063em;text-shadow:0 1px 5px #090a07}
+#start:before,#start:after{position:absolute;content:"";left:0;right:0;height:1px;background:linear-gradient(90deg,#ffe5ab2e,#ffe4acaa 23%,#ffe4acaa 77%,#ffe5ab2e)}
+#start:before{top:0}#start:after{bottom:0}#start i{position:absolute;inset:2px;opacity:.72;background:linear-gradient(90deg,#25140a00,#7536226b 26%,#61241157 70%,#1d0e0300);z-index:-1}
+#start svg{width:1.82em;height:1em;stroke-width:1.19;transform:translateY(.027em);transition:transform .4s}
+#start:hover svg{transform:translate(.19em,.027em)}#start:hover{color:#ffe1a1}#fresh{padding:.29em .79em;font:500 .93em var(--ser);color:#eee2c8}#fresh:hover{color:#fff3c9}
+#hook{position:absolute;bottom:var(--f);left:var(--l);font:560 .913em var(--ser);color:#fff3d9d6;letter-spacing:.143em;text-shadow:0 1px 4px #000}#black{background:black;opacity:0}
+#loading,#turn,.modal{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.29em;text-align:center}
+#loading{background:radial-gradient(ellipse at 48% 24%,#26281f,#131510 48%,#090b09 99%);z-index:8}#turn{background:#141611;z-index:10}
+#loading .brass{width:7.44em;height:3.5em;color:#ffe9ad;background:#20352e;outline:1px solid #a19771;border:2.9px solid #283229;box-shadow:inset 0 0 0 1px #9f9669,0 .4em .9em #0507038c;border-radius:4px;display:flex;align-items:center;justify-content:space-around}
+.brass:after,.brass:before{content:"";width:4px;height:4px;border-radius:50%;background:#b4a278;box-shadow:inset 2px 1px #ece1bd5c}
+.brass em{font:500 2.01em/1.21 Georgia,"Songti SC",serif;letter-spacing:.058em}#progress{display:block;width:8.3em;height:1px;background:#d9cfa127;margin-top:.931em}#progress:before{content:"";width:var(--amount,4%);background:#efd19d;height:100%;display:block;transition:width .33s}#warm{font:500 1em var(--ser);letter-spacing:.091em;color:var(--muted)}
+#turn svg{width:3.6em;height:3.6em}#turn p{font:500 1.473em var(--ser)}#turn small{color:var(--muted)}#turn button{font-size:.913em;text-decoration:underline}
+#tools{position:absolute;display:flex;right:var(--r);top:var(--t);align-items:center;gap:.417em;z-index:4}#tools button,#back{justify-content:center;color:var(--white);border:1px solid #fde8bd3e;text-shadow:0 1px 3px #14160f;background:#1518128a;box-shadow:0 2px 5px #090a0826}
+#tools button{height:max(37px,2.422em);width:max(37px,2.422em);border-radius:50%;padding:0}#tools #help svg{height:1.514em;width:1.514em}
+#help.lit{box-shadow:0 0 .77em #ffe09666;border-color:#ffe6b6aa}
+#screenTip,#practice,#arrival{position:absolute;z-index:4;pointer-events:none;left:50%;max-width:67vw;transform:translateX(-50%);color:var(--white);background:linear-gradient(90deg,#0a0f0a00,#0e140fba 13%,#0e140fba 87%,#0a0f0a00);font-size:.934em;text-align:center;padding:.57em 2.37em;line-height:1.6;text-shadow:0 1px 5px #000}
+#screenTip{top:19%;z-index:13}#practice{top:var(--t);z-index:1;padding:.57em 1.94em;max-width:52vw;white-space:nowrap}#arrival{top:12.5%;font-size:.897em;max-width:59vw}
+#caption{pointer-events:none;position:absolute;bottom:calc(var(--f) + max(51px,3.69em));max-width:76vw;min-width:11.5em;left:50%;transform:translateX(-50%);display:flex;align-items:baseline;justify-content:center;gap:.812em;padding:.52em 2.131em .526em;line-height:1.46;background:linear-gradient(90deg,#090b0800,#0c100ebd 9%,#0c100ec9 91%,#090b0800);text-shadow:0 .071em .231em black,0 .036em .084em black;letter-spacing:.044em;font-weight:470;font-size:1.122em;width:max-content;text-align:center}
+#caption b{flex-shrink:0;font-size:.847em;color:var(--gold);font-weight:560;letter-spacing:.12em}#caption.self{font:570 1.093em / 1.54 var(--ser);color:#fff1d5}#caption.self b{display:none}#caption.clue{font-size:.958em}
+#aim{position:absolute;top:50%;left:50%;width:4px;height:4px;border-radius:50%;background:#fff9dfd9;border:1px solid #fff2c8;box-shadow:0 0 3px #000;pointer-events:none;transform:translate(-50%,-50%)}#aim.find{width:11px;height:11px;background:#ffebe348}
+#navdot{position:absolute;width:1.03em;height:1.03em;border:1px solid #fff4c79c;background:#fff5d229;box-shadow:0 0 0 2px #080c0b45,0 0 .53em #000;margin-left:-.51em;margin-top:-.51em;border-radius:50%;pointer-events:none;display:grid;place-items:center;animation:pulse 2.5s infinite}
+#navdot i{display:block;background:#fff3d7;width:.26em;height:.26em;border-radius:50%}
+@keyframes pulse{0%,100%{opacity:.59}47%{opacity:.94}}
+#ways{position:absolute;display:flex;align-items:flex-end;justify-content:space-between;gap:1em;bottom:var(--f);left:var(--l);right:var(--r);pointer-events:none}
+#ways>*{pointer-events:auto}#back{border-radius:1.5em;padding:.507em 1.123em;min-height:40px;font-size:.933em}#back svg{width:1.13em;height:1.13em}
+#choices{margin-left:auto;display:flex;flex-direction:row;justify-content:flex-end;align-items:center;gap:.484em;max-width:85vw}
+#choices button,#go,#suggest button,.panel button,.links button{line-height:1.38;min-height:max(41px,2.59em);padding:.618em 1.094em;border:1px solid #efd9a961;color:var(--white);background:var(--glass);box-shadow:0 .16em .623em #01020117}
+#choices button:not(.more):first-child,.panel .strong,#suggest button,.links .strong{background:#f2e6c9;border-color:#fff3d4;color:#24251e;font-weight:549}
+#choices button.guard:first-child,#choices button.bold:first-child{background:#f5dcac}#choices button.more{font-size:.912em;padding:.509em .742em}
+kbd{font:500 .799em/1.15 system-ui;display:inline-grid;place-items:center;border:1px solid currentColor;min-width:1.55em;height:1.59em;text-transform:uppercase;border-radius:.23em;opacity:.7}
+#holding{position:absolute;pointer-events:none;left:var(--l);top:var(--t);padding:.42em .887em;background:#0d130db8;color:#ffe9bd;font:.887em var(--ser);letter-spacing:.08em}
+#suggest{position:absolute;top:calc(var(--t) + max(45px,3.27em));right:var(--r);display:flex;align-items:center;gap:.89em;background:#121811e0;border-left:2px solid #f5d89e;color:var(--white);padding:.69em 1.046em;max-width:min(32em,72%);line-height:1.6;font-size:.956em;box-shadow:0 .31em 1.9em #03080330}
+#suggest button{font-size:.952em;min-height:35px;padding:.34em .87em}
+#guide{position:absolute;pointer-events:none;white-space:nowrap;left:50%;transform:translateX(-50%);font-size:.843em;color:#fff5d7c6;bottom:var(--f);text-shadow:0 1px 5px #000}
+#touchStick{position:absolute;left:var(--l);bottom:calc(var(--f) + .337em);width:clamp(78px,19vh,131px);aspect-ratio:1;border:1px solid #fff9e060;border-radius:50%;background:radial-gradient(circle,#0001,#16201757);box-shadow:inset 0 0 11px #0003,0 0 6px #11090326;display:grid;place-items:center}
+#nub{width:46%;height:46%;background:#ecdbb34d;border:1px solid #ffecbaa8;border-radius:50%;box-shadow:0 1px 7px #0003;pointer-events:none}
+.modal{background:linear-gradient(0deg,#090d0dc2,#15191392);z-index:5;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.panel{position:relative;max-width:min(42em,89vw);max-height:93vh;overflow-y:auto;touch-action:pan-y;background:#141a16ec;border:1px solid #c9af794c;padding:clamp(15px,4.4vh,36px) clamp(23px,5.7vw,72px);box-shadow:0 2em 5em #0004}
+.modal h2{font:600 1.866em/1.41 var(--ser);letter-spacing:.133em;margin-bottom:.331em}
+.modal p{font-size:.926em;line-height:1.7;color:var(--muted)}
+.links,.adjustments{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.641em;margin-top:1.184em}.panel .adjustments button{font-size:.831em;color:#f7d598;background:#f4d0a10a;border-color:#f5d6982a}
+#sketch{border-top:1px solid #c9af794c;padding-top:1em;margin-top:1.069em;line-height:1.62}#sketch #controls{white-space:pre-line;font-size:.84em;margin-top:.63em;color:#dfd2b7ae}#ver{display:block;margin-top:1.48em;font-size:.69em;letter-spacing:.044em;color:#d4cdb57a}
+#end{background:linear-gradient(90deg,#0c120d00 19%,#080b0975 60%,#080b09ed);backdrop-filter:none;-webkit-backdrop-filter:none;align-items:flex-end}#coda{margin-right:8vw;color:#fff0cf;text-shadow:0 1px 8px #000}#coda p{margin-top:1.343em;letter-spacing:.02em;font:530 1.07em/1.88 var(--ser);white-space:pre-line}#coda small{display:block;margin:1.988em 0 2.145em;color:var(--muted);font:500 .899em var(--ser)}
+#error{z-index:15;background:#131813}#retry{margin-top:1.4em}.panel #why{white-space:pre-line;word-break:break-all}
+@media(hover:hover){#tools button:hover,#back:hover,.panel button:hover,#choices button:hover,.links button:hover{background:#fcedc9!important;color:#211f1a!important;border-color:#ffedc9!important}.strong:hover,#choices button:not(.more):first-child:hover{box-shadow:0 0 1em #ffdd922e}}
+@media(pointer:coarse),(max-height:545px){#tools{gap:.53em}#caption{max-width:72vw;bottom:calc(var(--f) + 45px)}#back{padding:.57em .8em}#choices{gap:.38em}#choices button{padding:.52em .82em;min-height:42px}#choices kbd{display:none}#practice{font-size:.86em}#suggest{font-size:.929em}#tools button{min-height:36px;min-width:36px}#choices button.more{font-size:.86em}#holding{font-size:.817em}}
+@media(max-height:469px){#tools button{width:35px;height:35px}#sketch{margin-top:.591em;padding-top:.586em}.links,.adjustments{margin-top:.788em}.modal h2{font-size:1.533em}#ver{margin-top:.746em}#opening{gap:1.75vh}#practice{font-size:.833em;max-width:51vw;padding:.382em .819em}#caption{padding:.38em 1.293em;max-width:72vw}#choices{max-width:76vw}#ways{gap:.58em}#coda{margin-right:5.66vw}}
+@media(max-aspect-ratio:1/1){#opening{left:6.1vw}#caption{bottom:calc(var(--f) + 136px);font-size:1em;max-width:89vw}#practice{top:11vh;max-width:90vw}#choices{flex-wrap:wrap;max-width:69vw}#choices button{min-height:37px;font-size:.893em}.lockup{width:38vw}#suggest{max-width:94vw;left:var(--l)}#ways{gap:6px}#coda{margin:auto}#end{background:#111a17bc}}
+@media(prefers-reduced-motion){*{animation:none!important;transition:none!important}}
+</style>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="license" href="NOTICE.txt"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCI+PHJlY3Qgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIiByeD0iMTQiIGZpbGw9IiMxNjJiMjMiLz48cmVjdCB4PSI1IiB5PSIxNCIgd2lkdGg9IjcwIiBoZWlnaHQ9IjUyIiByeD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhYjcyIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI0MCIgeT0iNTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNlZGRhYWIiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZm9udC1zaXplPSIzMiI+MzAyPC90ZXh0Pjwvc3ZnPg==">
+</head>
+<body>
+<main id="stage">
+ <canvas id="world" aria-label="三楼的家"></canvas>
+ <div id="rim"></div>
+ <div id="keyhole" hidden></div>
+ <section id="cover" hidden aria-label="回家">
+  <div class="shade"></div>
+  <div id="opening">
+   <div class="lockup"><h1 id="ink" aria-label="我家住三楼"></h1><div class="seal" aria-hidden="true">三<br>〇<br>二</div></div>
+   <button id="start"><i></i><span>回 家</span><svg viewBox="0 0 40 16"><path d="M1 8h37l-8-6M39 8l-6 4"/></svg></button>
+   <button id="fresh" hidden>从头开始</button>
+  </div>
+  <p id="hook">重庆　七月　星期六</p>
+ </section>
+ <section id="play" hidden>
+  <div id="look" aria-label="按住拖动，环视房间"></div>
+  <div id="aim" hidden></div>
+  <div id="navdot" hidden><i></i></div>
+  <div id="touchStick" hidden><div id="nub"></div></div>
+  <p id="practice" hidden></p>
+  <div id="caption" role="status" hidden><b></b><span></span></div>
+  <div id="ways">
+   <button id="back" hidden><svg viewBox="0 0 24 24"><path d="M4 12h15M4 12l6-6M4 12l6 6"/></svg><span>退开</span></button>
+   <div id="choices"></div>
+  </div>
+  <div id="arrival" hidden></div>
+  <div id="suggest" hidden><p></p><button id="go" hidden></button></div>
+  <span id="holding" hidden></span>
+  <div id="guide" hidden></div>
+ </section>
+ <div id="tools" hidden>
+  <button id="help" hidden title="想一想 · H" aria-label="提示"><svg viewBox="0 0 24 24"><path d="M8.1 8A4.1 4.1 0 0 1 16 9.8C15.3 12 12 12 12 15m0 3v.27"/></svg></button>
+  <button id="audio" title="声音开关 · M" aria-label="关闭声音"><svg viewBox="0 0 24 24"><path d="M11.3 4.9L6.5 9H3v6h3.5l4.8 4.1z"/><path id="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+  <button id="display" data-display title="全屏 · V" aria-label="全屏"><svg viewBox="0 0 24 24"><path/></svg></button>
+  <button id="pause" hidden title="暂停 · P" aria-label="暂停"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="2.7"/></svg></button>
+ </div>
+ <div id="screenTip" hidden></div>
+ <div id="black"></div>
+ <section id="pausePage" class="modal" hidden>
+   <div class="panel">
+    <h2>歇一会儿</h2>
+    <p id="checkpoint"></p>
+    <div id="sketch">
+     <div id="howto"></div><p id="controls"></p>
+    </div>
+    <div class="adjustments">
+     <button id="motion">轻微晃动</button><button id="guideMode">交互提示开</button><button id="resolution">画质自动</button>
+    </div>
+    <div class="links"><button id="resume" class="strong">继续</button><button id="restore">读上次进度</button><button id="restart">重来</button></div>
+    <small id="ver"></small>
+   </div>
+ </section>
+ <section id="confirm" class="modal" hidden>
+  <div class="panel">
+   <h2 id="confirmHeading">从头开始？</h2>
+   <p id="question">这次的进度会被替换。</p>
+   <div class="links"><button id="no" class="strong">返回</button><button id="yes">从头开始</button></div>
+  </div>
+ </section>
+ <section id="end" class="modal" hidden>
+  <div id="coda">
+   <h2>我家住三楼</h2>
+   <p id="echo"></p>
+   <small>第一段　完</small>
+   <div class="links"><button id="linger" class="strong">再待一会儿</button><button id="again">重新回家</button></div>
+  </div>
+ </section>
+ <div id="loading">
+  <div class="brass"><em>302</em></div>
+  <i id="progress"></i>
+  <p id="warm">楼下收摊，楼上开饭。</p>
+ </div>
+ <div id="error" class="modal" hidden>
+  <div class="panel"><h2>没能打开</h2><p id="why"></p><button id="retry" class="strong">重新打开</button></div>
+ </div>
+ <div id="turn" hidden><svg viewBox="0 0 48 48"><rect x="6" y="13" width="36" height="22" rx="4"/><path d="M2 18Q2 5 13 5M8 1l5 4-5 4m39 21q0 13-11 13m5-5-5 5 5 4"/></svg><p>请横过手机</p><small>关掉竖屏锁定，画面会自动铺开</small><button id="portrait">仍用竖屏</button></div>
+</main>
+<script id="reels" type="application/json">[{"group":"common","files":[["art/cat/fur.webp",1527244],["art/cat/iris.webp",42418],["art/cook/cotton.webp",59750],["art/cook/dermis.webp",87928],["art/cook/face.webp",28124],["art/cook/grain.webp",18462],["art/cook/hand.webp",10844],["art/cook/iris.webp",15110],["art/cook/silk.webp",37816],["art/cook/sprig.webp",66220],["art/cook/tresses.webp",58476]],"name":"part-1bfb861e68759688.bin","size":1952392},{"group":"common","files":[["art/cook/twill.webp",71916],["art/hero/reach-n.webp",56406],["art/hero/reach-twill.webp",32382],["art/hero/reach.bin",252755],["art/hero/reach.webp",147876],["art/lu/brush.webp",195898],["art/lu/contact.webp",6876],["art/lu/iris.webp",12546],["art/materials/brick-r256.webp",16970],["art/materials/cloth-n512.webp",210570],["art/materials/cloth-r256.webp",30304],["art/materials/concrete-r256.webp",26590],["art/materials/plank-n512.webp",150770],["art/materials/plaster-r256.webp",15564],["art/materials/stone-r256.webp",24772],["art/materials/tile-n512.webp",142616],["art/materials/velvet-r256.webp",27738],["art/materials/wood-n512.webp",125008]],"name":"part-9b79cf4c52bfee85.bin","size":1547557},{"group":"common","files":[["sound/home.mp3",2645612]],"name":"part-98aa876ef23aebfe.bin","size":2645612},{"group":"common","files":[["sound/people.mp3",2435372]],"name":"part-86a718ff28f73ea8.bin","size":2435372},{"group":"mac","files":[["art/cat/nap.webp",320544]],"name":"part-9bc1259df996a749.bin","size":320544},{"group":"mac","files":[["art/cat/skin.bin",2495472]],"name":"part-1cbdc609d4c1361a.bin","size":2495472},{"group":"mac","files":[["art/cook/cook.bin",3346088]],"name":"part-095c07e251351832.bin","size":3346088},{"group":"mac","files":[["art/lu/grain.webp",194778]],"name":"part-bf3e5d4bcca98327.bin","size":194778},{"group":"mac","files":[["art/lu/lu.bin",2672432]],"name":"part-0d565f86b17d47a5.bin","size":2672432},{"group":"mac","files":[["art/lu/surface.webp",111684],["art/lu/weathered.webp",599254],["art/materials/brick-d1024.webp",238318],["art/materials/brick-n1024.webp",833250]],"name":"part-97b62bd552682cc2.bin","size":1782506},{"group":"mac","files":[["art/materials/cloth-d1024.webp",311816],["art/materials/concrete-d1024.webp",248380],["art/materials/concrete-n512.webp",150226],["art/materials/metal-d1024.webp",85734],["art/materials/metal-n512.webp",145680],["art/materials/metal-r512.webp",78048],["art/materials/plank-d1024.webp",247686],["art/materials/plank-r512.webp",82100],["art/materials/plaster-d1024.webp",137176],["art/materials/plaster-n512.webp",149172],["art/materials/stone-d1024.webp",169280]],"name":"part-4725df7b17504ecf.bin","size":1805298},{"group":"mac","files":[["art/materials/stone-n1024.webp",642392],["art/materials/tile-d1024.webp",159362],["art/materials/tile-r512.webp",52876],["art/materials/velvet-d1024.webp",191848],["art/materials/velvet-n512.webp",141984],["art/materials/wood-d1024.webp",223678],["art/materials/wood-r512.webp",97410],["art/own/palms.bin",479316]],"name":"part-7c48284eeb86e235.bin","size":1988866},{"group":"mac","files":[["art/weather/convective.webp",219338],["art/weather/scud.webp",140596],["art/weather/spindrift.webp",216174]],"name":"part-e42db69e1a1583b4.bin","size":576108},{"group":"phone","files":[["art/cat/skin-l.bin",931764]],"name":"part-71213efaf75da4b9.bin","size":931764},{"group":"phone","files":[["art/cook/cook-small.bin",1640396]],"name":"part-28f2f94afe640e7f.bin","size":1640396},{"group":"phone","files":[["art/lu/lu-low.bin",1227504],["art/lu/weathered-m.webp",178758],["art/materials/brick-d512.webp",61166],["art/materials/brick-n512.webp",237894],["art/materials/cloth-d512.webp",30106],["art/materials/concrete-d512.webp",67170],["art/materials/concrete-n256.webp",38396],["art/materials/metal-d512.webp",23460],["art/materials/metal-n256.webp",38618],["art/materials/metal-r256.webp",21466],["art/materials/plank-d512.webp",56498]],"name":"part-1061ed8c30b40510.bin","size":1981036},{"group":"phone","files":[["art/materials/plank-r256.webp",20710],["art/materials/plaster-d512.webp",31998],["art/materials/plaster-n256.webp",40168],["art/materials/stone-d512.webp",51986],["art/materials/stone-n512.webp",191960],["art/materials/tile-d512.webp",37576],["art/materials/tile-r256.webp",14936],["art/materials/velvet-d512.webp",47260],["art/materials/velvet-n256.webp",35750],["art/materials/wood-d512.webp",46300],["art/materials/wood-r256.webp",25666],["art/own/palms-small.bin",127720],["art/weather/convective-s.webp",75048],["art/weather/scud-s.webp",45200],["art/weather/spindrift-s.webp",9706]],"name":"part-da0b06d675b510bc.bin","size":801984}]</script>
+<script src="home-2b8a729dd2533f31.js" integrity="sha256-K4pyndJTPzFDqJn16mVRMr8i39DLDZHdg66IVMroo0M=" onerror="document.getElementById('loading').hidden=true;document.getElementById('error').hidden=false;document.getElementById('why').textContent='游戏没能加载完。请检查网络后再试。';document.getElementById('retry').onclick=function(){location.reload()}"></script>
+</body>
+</html>
